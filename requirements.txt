@@ -1,0 +1,10 @@
+accelerate
+datasets
+matplotlib
+numpy
+pandas
+scipy
+seaborn
+torch
+tqdm
+transformers==4.38.2

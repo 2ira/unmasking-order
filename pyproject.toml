@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unmasking-order"
+version = "0.1.0"
+description = "Pre-experiments for dLLM unmasking order and token importance metrics."
+requires-python = ">=3.10"
+dependencies = [
+  "accelerate",
+  "datasets",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "scipy",
+  "seaborn",
+  "torch",
+  "tqdm",
+  "transformers",
+]
+
+[project.scripts]
+uo-exp1-entropy = "unmasking_order.experiments.exp1.compute_entropy:main"
+uo-exp1-ar-difficulty = "unmasking_order.experiments.exp1.compute_ar_difficulty:main"
+uo-exp1-roles = "unmasking_order.experiments.exp1.classify_roles:main"
+uo-exp1-causal = "unmasking_order.experiments.exp1.compute_causal_importance:main"
+uo-exp1-analyze = "unmasking_order.experiments.exp1.merge_and_analyze:main"
+uo-exp2-orderings = "unmasking_order.experiments.exp2.compute_orderings:main"
+uo-exp2-gsm8k = "unmasking_order.experiments.exp2.run_gsm8k_evaluation:main"
+uo-exp3-run = "unmasking_order.experiments.exp3.run_all_datasets:main"
+uo-exp3-analyze = "unmasking_order.experiments.exp3.cross_task_analysis:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
